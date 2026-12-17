@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "title": "Legacy order platform",
+    "version": 1,
+    "source": "manual-upload"
+  },
+  "nodes": [
+    { "id": "customer", "name": "Customer browser", "kind": "external", "trust_zone": "internet" },
+    { "id": "partner", "name": "Partner system", "kind": "external", "trust_zone": "internet" },
+    { "id": "orders_svc", "name": "Orders service", "kind": "process", "trust_zone": "internal" },
+    { "id": "billing_svc", "name": "Billing service", "kind": "process", "trust_zone": "internal" },
+    { "id": "reporting_svc", "name": "Reporting service", "kind": "process", "trust_zone": "internal" },
+    { "id": "orders_db", "name": "Orders DB", "kind": "datastore", "trust_zone": "internal" }
+  ],
+  "flows": [
+    { "id": "c1", "source": "customer", "target": "orders_svc", "protocol": "HTTPS", "encrypted": true, "authenticated": true, "data_classification": "pii" },
+    { "id": "c2", "source": "partner", "target": "billing_svc", "protocol": "HTTP", "encrypted": false, "authenticated": false, "data_classification": "internal" },
+    { "id": "c3", "source": "partner", "target": "orders_db", "protocol": "TCP", "encrypted": false, "authenticated": false, "data_classification": "pii" },
+    { "id": "c4", "source": "orders_svc", "target": "orders_db", "protocol": "TCP", "encrypted": false, "authenticated": true, "data_classification": "pii" },
+    { "id": "c5", "source": "billing_svc", "target": "orders_db", "protocol": "TCP", "encrypted": false, "authenticated": true, "data_classification": "pii" },
+    { "id": "c6", "source": "reporting_svc", "target": "orders_db", "protocol": "TCP", "encrypted": false, "authenticated": false, "data_classification": "pii" }
+  ],
+  "trust_boundaries": [
+    { "id": "tb1", "name": "internet", "node_ids": ["customer", "partner"] },
+    { "id": "tb2", "name": "internal", "node_ids": ["orders_svc", "billing_svc", "reporting_svc", "orders_db"] }
+  ]
+}

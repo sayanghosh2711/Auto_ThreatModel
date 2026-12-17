@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Person 1 - Ingestion confirm and correct</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Ingestion: confirm &amp; correct</h1>
+    <div class="project-controls">
+      <label>Project ID <input id="projectId" value="demo"></label>
+      <label>Version <input id="version" type="number" value="1" min="1"></label>
+    </div>
+  </header>
+
+  <section class="ingest-panel">
+    <div class="ingest-card">
+      <h2>.drawio file</h2>
+      <input type="file" id="drawioFile" accept=".drawio,.xml">
+      <button onclick="ingestDrawio()">Extract</button>
+    </div>
+    <div class="ingest-card">
+      <h2>Mermaid</h2>
+      <textarea id="mermaidText" rows="4" placeholder="flowchart TD&#10;  A[App] --> B[(DB)]"></textarea>
+      <button onclick="ingestMermaid()">Extract</button>
+    </div>
+    <div class="ingest-card">
+      <h2>Diagram image</h2>
+      <input type="file" id="imageFile" accept="image/*">
+      <button onclick="ingestImage()">Extract</button>
+      <p class="hint">Uses the mock backend by default — set P1_VISION_BACKEND to point at Ollama/an OpenAI-compatible endpoint.</p>
+    </div>
+  </section>
+
+  <section id="status"></section>
+
+  <section id="reviewSection" class="hidden">
+    <h2>Needs review <span id="reviewCount" class="badge"></span></h2>
+    <div id="reviewQueue"></div>
+  </section>
+
+  <section id="editorSection" class="hidden">
+    <h2>Nodes</h2>
+    <table id="nodesTable">
+      <thead><tr><th>Name</th><th>Kind</th><th>Trust zone</th><th>Confidence</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Flows</h2>
+    <table id="flowsTable">
+      <thead><tr><th>Source</th><th>Target</th><th>Protocol</th><th>Encrypted</th><th>Confidence</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <button id="confirmBtn" onclick="confirmDocument()">Confirm &amp; save</button>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>

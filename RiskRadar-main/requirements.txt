@@ -1,0 +1,32 @@
+pydantic>=2.6
+pytest>=8.0
+streamlit>=1.37
+# Add more here as each stage needs them (e.g. litellm, networkx, streamlit,
+# an AI provider SDK) — but keep this file as the single source of truth,
+# pinned, and committed in the same PR that adds the dependency.
+
+# The architecture stage's optional local-AI review talks to Ollama over
+# plain HTTP using the standard library, so it needs no extra package.
+# Diagrams render via Streamlit's built-in graphviz support (st.graphviz_chart
+# accepts a raw DOT string), so no graphviz package is required either.
+# Add more here as each stage needs them (e.g. litellm, networkx, an AI
+# provider SDK) - but keep this file as the single source of truth, pinned,
+# and committed in the same PR that adds the dependency.
+
+# Person 1 (Ingestion):
+#   lxml     - tolerant XML parsing for parse_drawio (handles minor
+#              malformed exports; falls back to stdlib ElementTree if absent)
+#   requests - HTTP calls to the vision backend (Ollama or any
+#              OpenAI-compatible endpoint) in extract_from_image
+lxml>=5.0
+requests>=2.31
+
+# Person 1's standalone ingestion service (ingestion/service/main.py) - the
+# confirm-and-correct screen for reviewing low-confidence extractions
+# before they're promoted to a real baseline via backend.store.
+Flask>=3.0
+python-dotenv>=1.0
+
+# Add more here as each stage needs them (e.g. networkx, streamlit) — but
+# keep this file as the single source of truth, pinned, and committed in
+# the same PR that adds the dependency.
