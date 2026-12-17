@@ -1,0 +1,19 @@
+{
+  "metadata": { "title": "Payments platform", "version": 1, "source": "manual-upload" },
+  "nodes": [
+    { "id": "web_client", "name": "Web client", "kind": "external", "trust_zone": "internet" },
+    { "id": "gateway", "name": "API gateway", "kind": "process", "trust_zone": "dmz" },
+    { "id": "auth_svc", "name": "Auth service", "kind": "process", "trust_zone": "internal" },
+    { "id": "ledger_db", "name": "Ledger DB", "kind": "datastore", "trust_zone": "internal" }
+  ],
+  "flows": [
+    { "id": "f1", "source": "web_client", "target": "gateway", "protocol": "HTTPS", "encrypted": true, "authenticated": false, "data_classification": "public" },
+    { "id": "f2", "source": "gateway", "target": "auth_svc", "protocol": "HTTP", "encrypted": false, "authenticated": true, "data_classification": "internal" },
+    { "id": "f3", "source": "gateway", "target": "ledger_db", "protocol": "TCP", "encrypted": false, "authenticated": true, "data_classification": "pii" }
+  ],
+  "trust_boundaries": [
+    { "id": "tb1", "name": "internet", "node_ids": ["web_client"] },
+    { "id": "tb2", "name": "dmz", "node_ids": ["gateway"] },
+    { "id": "tb3", "name": "internal", "node_ids": ["auth_svc", "ledger_db"] }
+  ]
+}

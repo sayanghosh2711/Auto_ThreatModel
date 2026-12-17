@@ -1,0 +1,14 @@
+flowchart TD
+  subgraph internet
+    web_client[Web client]
+  end
+  subgraph dmz
+    gateway[API gateway]
+  end
+  subgraph internal
+    auth_svc[Auth service]
+    ledger_db[(Ledger DB)]
+  end
+  web_client -->|HTTPS| gateway
+  gateway -->|HTTP| auth_svc
+  gateway -->|TCP| ledger_db
